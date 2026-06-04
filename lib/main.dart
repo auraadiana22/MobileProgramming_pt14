@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'auth/auth_page.dart';
+import 'firebase_options.dart';
 import 'page/beranda_page.dart';
 import 'page/profile_page.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(const MyApp());
 }
 
@@ -88,36 +96,42 @@ class _MyAppState extends State<MyApp> {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: pages[currentPage],
-        bottomNavigationBar: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xffF8F4FB),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 10,
-                offset: Offset(0, -2),
-              ),
-            ],
-          ),
-          child: SalomonBottomBar(
-            currentIndex: currentPage,
-            onTap: (i) => setState(() => currentPage = i),
-            selectedItemColor: Colors.blue,
-            unselectedItemColor: Colors.black87,
-            items: [
-              SalomonBottomBarItem(
-                icon: const Icon(Icons.home),
-                title: const Text("Beranda"),
-                selectedColor: Colors.blue,
-              ),
-              SalomonBottomBarItem(
-                icon: const Icon(Icons.person),
-                title: const Text("Profile"),
-                selectedColor: Colors.blue,
-              ),
-            ],
+      home: AuthPage(
+        homePage: Scaffold(
+          body: pages[currentPage],
+          bottomNavigationBar: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xffF8F4FB),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 10,
+                  offset: Offset(0, -2),
+                ),
+              ],
+            ),
+            child: SalomonBottomBar(
+              currentIndex: currentPage,
+              onTap: (i) {
+                setState(() {
+                  currentPage = i;
+                });
+              },
+              selectedItemColor: Colors.blue,
+              unselectedItemColor: Colors.black87,
+              items: [
+                SalomonBottomBarItem(
+                  icon: const Icon(Icons.home),
+                  title: const Text("Beranda"),
+                  selectedColor: Colors.blue,
+                ),
+                SalomonBottomBarItem(
+                  icon: const Icon(Icons.person),
+                  title: const Text("Profile"),
+                  selectedColor: Colors.blue,
+                ),
+              ],
+            ),
           ),
         ),
       ),
