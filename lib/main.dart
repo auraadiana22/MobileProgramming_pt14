@@ -6,6 +6,7 @@ import 'auth/auth_page.dart';
 import 'firebase_options.dart';
 import 'page/beranda_page.dart';
 import 'page/profile_page.dart';
+import 'produk/list_product.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -91,6 +92,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       BerandaPage(profile: profile),
+      const ListProductPage(),
       ProfilePage(profile: profile, onSave: updateProfile),
     ];
 
@@ -123,6 +125,11 @@ class _MyAppState extends State<MyApp> {
                 SalomonBottomBarItem(
                   icon: const Icon(Icons.home),
                   title: const Text("Beranda"),
+                  selectedColor: Colors.blue,
+                ),
+                SalomonBottomBarItem(
+                  icon: const Icon(Icons.shopping_bag),
+                  title: const Text("Product"),
                   selectedColor: Colors.blue,
                 ),
                 SalomonBottomBarItem(
