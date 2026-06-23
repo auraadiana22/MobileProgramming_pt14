@@ -7,6 +7,7 @@ import 'firebase_options.dart';
 import 'page/beranda_page.dart';
 import 'page/profile_page.dart';
 import 'produk/list_product.dart';
+import 'page/map_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

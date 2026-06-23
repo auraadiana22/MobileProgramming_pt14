@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+
 import '../main.dart';
 import '../pertemuan/pertemuan5.dart';
 import '../pertemuan/pertemuan6.dart';
 import '../pertemuan/pertemuan7.dart';
 import '../pertemuan/pertemuan8.dart';
 import '../pertemuan/pertemuan9.dart';
+import '../pertemuan/pertemuan14.dart';
 
 class BerandaPage extends StatelessWidget {
   final ProfileData profile;
@@ -13,6 +15,7 @@ class BerandaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 📌 ITEMS DITARUH DI SINI
     final items = [
       _DashboardItem(
         title: "Pertemuan 5",
@@ -64,6 +67,18 @@ class BerandaPage extends StatelessWidget {
           );
         },
       ),
+
+      // 🗺️ PERTEMUAN 14
+      _DashboardItem(
+        title: "Pertemuan 14",
+        color: Colors.teal,
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const Pertemuan14Page()),
+          );
+        },
+      ),
     ];
 
     return Scaffold(
@@ -71,6 +86,7 @@ class BerandaPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
+            // HEADER
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 22),
@@ -96,6 +112,8 @@ class BerandaPage extends StatelessWidget {
                 ),
               ),
             ),
+
+            // GRID
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(18),
@@ -159,6 +177,7 @@ class BerandaPage extends StatelessWidget {
   }
 }
 
+// MODEL ITEM
 class _DashboardItem {
   final String title;
   final Color color;
